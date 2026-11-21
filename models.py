@@ -27,11 +27,7 @@ class Driver(Base):
     name = Column(String(45), nullable=True)
     rating = Column(Integer, nullable=True)
     car = Column(String(45), nullable=True)
-    licence_id = Column(String(45), nullable=True)
-    license_category = Column(String(45), nullable=True)
-    experience_years = Column(Integer, nullable=True)
-    medical_id = Column(Integer, nullable=True)
-    medical_check_date = Column(Date, nullable=True)
+    id_licence = Column(String(45), nullable=True)
 
     # Зв'язок з маршрутами
     routes = relationship("Route", back_populates="driver")
@@ -52,14 +48,11 @@ class MaintenanceService(Base):
 
 class Route(Base):
     __tablename__ = "route"
-
     id_route = Column(Integer, primary_key=True, autoincrement=True)
     vehicle_id = Column(Integer, ForeignKey("car.id_car"), nullable=True)
     driver_id = Column(Integer, ForeignKey("driver.id_driver"), nullable=True)
-    status = Column(String(45), nullable=True)
     destination = Column(String(45), nullable=True)
     from_where = Column(String(45), nullable=True)
-    time_from = Column(Date, nullable=True)
     time_arrival = Column(Date, nullable=True)
 
     car = relationship("Car", back_populates="routes")
