@@ -27,24 +27,21 @@ export default function App() {
   const [fuelResult, setFuelResult] = useState(null);
 
   const loadAll = async () => {
-    try {
-      const [c, d, r, e, m, n] = await Promise.all([
-        axios.get(`${API}/cars`),
-        axios.get(`${API}/drivers`),
-        axios.get(`${API}/routes`),
-        axios.get(`${API}/expenses`),
-        axios.get(`${API}/maintenance`),
-        axios.get(`${API}/notifications`),
-      ]);
-      setCars(c.data);
-      setDrivers(d.data);
-      setRoutes(r.data);
-      setExpenses(e.data);
-      setMaintenances(m.data);
-      setNotifications(n.data);
-    } catch (err) {
-      console.error("Помилка завантаження:", err);
-    }
+    const results = await Promise.allSettled([
+      axios.get(`${API}/cars`),
+      axios.get(`${API}/drivers`),
+      axios.get(`${API}/routes`),
+      axios.get(`${API}/expenses`),
+      axios.get(`${API}/maintenance`),
+      axios.get(`${API}/notifications`),
+    ]);
+
+    if (results[0].status === "fulfilled") setCars(results[0].value.data);
+    if (results[1].status === "fulfilled") setDrivers(results[1].value.data);
+    if (results[2].status === "fulfilled") setRoutes(results[2].value.data);
+    if (results[3].status === "fulfilled") setExpenses(results[3].value.data);
+    if (results[4].status === "fulfilled") setMaintenances(results[4].value.data);
+    if (results[5].status === "fulfilled") setNotifications(results[5].value.data);
   };
 
   useEffect(() => {
