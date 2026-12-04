@@ -99,7 +99,9 @@ export default function App() {
       setRouteForm({ vehicle_id: "", driver_id: "", from_where: "", destination: "" });
       loadAll();
     } catch (err) {
-      alert(err.response?.data?.detail || "Не вдалося запустити рейс");
+      const detail = err.response?.data?.detail;
+      alert(typeof detail === "string" ? detail : "Помилка сервера (500): перевірте стовпці таблиці route в MySQL");
+      console.error("Помилка старту рейсу:", err.response?.data || err);
     }
   };
 
@@ -267,9 +269,11 @@ export default function App() {
                       </span>
                     </td>
                     <td style={{ display: "flex", gap: "6px" }}>
-                      <button onClick={() => toggleCarMaintenance(c)} style={styles.smallBtn}>
-                        {c.status === "maintenance" ? "Повернути з ТО" : "На ТО"}
-                      </button>
+                      {role === "admin" && (
+                        <button onClick={() => toggleCarMaintenance(c)} style={styles.smallBtn}>
+                          {c.status === "maintenance" ? "Повернути з ТО" : "На ТО"}
+                        </button>
+                      )}
                       <button onClick={() => viewDecoratedReport(c.id_car)} style={styles.smallBtn}>
                         Звіт (Decorator)
                       </button>
